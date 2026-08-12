@@ -1,0 +1,36 @@
+<h1 class="text-2xl font-bold mb-4">Coupons</h1>
+
+@if (isLoading) {
+<p class="text-slate-500">Loading...</p>
+} @else if (errorMessage) {
+<p class="text-red-600">{{ errorMessage }}</p>
+} @else {
+<table class="w-full border-collapse">
+    <thead>
+        <tr class="bg-slate-100 text-left">
+            <th class="p-2 border">Code</th>
+            <th class="p-2 border">Discount</th>
+            <th class="p-2 border">Min Spend</th>
+            <th class="p-2 border">Expires</th>
+            <th class="p-2 border">Category</th>
+            <th class="p-2 border">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (coupon of coupons; track coupon.couponId) {
+        <tr class="border-b">
+            <td class="p-2 border">{{ coupon.couponCode }}</td>
+            <td class="p-2 border">{{ coupon.discountAmount }}</td>
+            <td class="p-2 border">{{ coupon.minAmountToSpend ?? '—' }}</td>
+            <td class="p-2 border">{{ coupon.expiryDate ? (coupon.expiryDate | date:'mediumDate') : '—' }}</td>
+            <td class="p-2 border">{{ coupon.category ?? '—' }}</td>
+            <td class="p-2 border">
+                <button (click)="deleteCoupon(coupon.couponId)" class="text-red-600 hover:underline">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+}
